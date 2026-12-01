@@ -24,3 +24,25 @@ p3=Parking(PeakHourParking())
 print(p3.bill(2))
 
 #--------------------------------------------------------- Design Pattern -------------------------------------------------------
+
+# Factory Pattern
+class Email:
+  def sendOTP(self,msg):
+    print(f"{msg} via Email")
+
+class SMS:
+  def sendOTP(self,msg):
+     print(f"{msg} via SMS")
+
+def notify(channel):
+  if(channel == 'email'):
+    return Email()
+  if(channel == 'sms'):
+    return SMS()
+
+per1=notify('email').sendOTP('hey pradeep, new message for you')
+per2=notify('sms').sendOTP('hey pradeep, new message for you')
+
+
+#--------------------------------------------------------- Design Pattern -------------------------------------------------------
+
