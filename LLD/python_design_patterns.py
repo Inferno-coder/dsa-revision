@@ -46,3 +46,26 @@ per2=notify('sms').sendOTP('hey pradeep, new message for you')
 
 #--------------------------------------------------------- Design Pattern -------------------------------------------------------
 
+
+#Observer pattern
+class OrderItem:
+  def __init__(self):
+    self.listeners=[]
+
+  def subscribe(self,fn):
+    self.listeners.append(fn)
+
+  def publish(self,oid):
+    for fn in self.listeners:
+      fn(oid)
+
+o1=OrderItem()
+o1.subscribe(lambda oid: print(f"checking for {oid}"))
+o1.subscribe(lambda oid: print(f"cooking for {oid}"))
+o1.subscribe(lambda oid: print(f"out of delivery for {oid}"))
+o1.publish("ORD-101")
+
+#--------------------------------------------------------- Design Pattern -------------------------------------------------------
+
+
+
