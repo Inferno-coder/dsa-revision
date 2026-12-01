@@ -67,5 +67,19 @@ o1.publish("ORD-101")
 
 #--------------------------------------------------------- Design Pattern -------------------------------------------------------
 
+# Singleton design pattern
+class Testing:
+  _inst=None
+  def __new__(cls):
+    if cls._inst == None:
+      cls._inst = super().__new__(cls)
+      cls.env="prod"
+    return cls._inst
 
+t1=Testing()
+t2=Testing()
 
+print(t1 is t2)
+print(t2.env)
+
+#--------------------------------------------------------- Design Pattern -------------------------------------------------------
