@@ -22,6 +22,8 @@ p2=Parking(NormalHourParking())
 print(p2.bill(4))
 p3=Parking(PeakHourParking())
 print(p3.bill(2))
+p4=Parking(PeakHourParking())
+print(p4.bill(2))
 
 #--------------------------------------------------------- Design Pattern -------------------------------------------------------
 
